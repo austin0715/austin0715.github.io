@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>好咖 Ho-Kha | 世界再大，總有一咖陪你</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #5DADE2; 
+            --secondary-color: #F8C471; 
+            --highlight-color: rgba(248, 196, 113, 0.6); 
+            --text-color: #2C3E50;
+            --light-text-color: #7F8C8D;
+            --white: #ffffff;
+            --light-bg: #F4F7F9;
+            --dark-bg: #2C3E50;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            margin: 0; padding: 0; line-height: 1.6;
+            color: var(--text-color); background-color: var(--light-bg);
+            scroll-behavior: smooth;
+        }
+
+        .highlight-text {
+            background: linear-gradient(to bottom, transparent 50%, var(--highlight-color) 50%);
+            white-space: nowrap; 
+            display: inline;
+            padding: 0 2px;
+            font-weight: 700;
+        }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+        header {
+            background-color: var(--white); padding: 12px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky; top: 0; z-index: 1000;
+        }
+        .navbar { display: flex; justify-content: space-between; align-items: center; }
+        .logo { text-decoration: none; display: flex; align-items: center; gap: 12px; }
+        .logo-text { font-size: 1.5rem; font-weight: 700; color: var(--primary-color); white-space: nowrap; }
+        .logo-icon { width: 42px; height: 42px; }
+        .nav-right { display: flex; align-items: center; gap: 25px; }
+        .nav-links a { color: var(--text-color); text-decoration: none; font-weight: 500; margin-left: 20px; transition: 0.3s; }
+        .nav-links a:hover { color: var(--primary-color); }
+        .lang-switcher { padding: 6px 12px; border: 1.5px solid var(--primary-color); border-radius: 6px; cursor: pointer; background: white; color: var(--primary-color); font-weight: bold; }
+
+        .hero { padding: 120px 0; background: linear-gradient(135deg, #EBF5FB 0%, #D6EAF8 100%); text-align: center; }
+        .hero h1 { font-size: 3rem; margin-bottom: 20px; color: var(--dark-bg); }
+        .hero p { font-size: 1.25rem; max-width: 850px; margin: 0 auto 40px; color: var(--light-text-color); }
+        .cta-primary {
+            background-color: var(--secondary-color); color: #784319;
+            padding: 16px 40px; border-radius: 50px; text-decoration: none;
+            font-size: 1.2rem; font-weight: 700; transition: 0.3s; display: inline-block;
+            box-shadow: 0 4px 15px rgba(248, 196, 113, 0.4);
+        }
+
+        .problem { padding: 80px 0; background: var(--white); text-align: center; }
+        .problem-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 50px; }
+        .problem-card { padding: 40px; background: var(--light-bg); border-radius: 20px; text-align: left; }
+        .icon-box { font-size: 2.5rem; margin-bottom: 20px; display: block; }
+
+        .features { padding: 80px 0; background: var(--dark-bg); color: var(--white); }
+        .feature-item { display: flex; align-items: center; gap: 50px; margin-bottom: 60px; }
+        .feature-item.reverse { flex-direction: row-reverse; }
+        .feature-text h3 { color: var(--secondary-color); font-size: 1.8rem; margin-bottom: 15px; }
+        .feature-visual { font-size: 4rem; background: rgba(255,255,255,0.1); width: 120px; height: 120px; display: flex; align-items: center; justify-content: center; border-radius: 30px; flex-shrink: 0; }
+
+        .pricing { padding: 80px 0; text-align: center; }
+        .pricing-grid { display: flex; justify-content: center; gap: 30px; margin-top: 50px; flex-wrap: wrap; }
+        .price-card {
+            background: var(--white); padding: 50px 40px; border-radius: 25px; width: 320px;
+            border: 3px solid transparent; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer; position: relative;
+        }
+        .price-card.featured { border-color: var(--secondary-color); transform: scale(1.08); box-shadow: 0 20px 40px rgba(0,0,0,0.12); z-index: 10; }
+        .btn-select { display: block; width: 100%; padding: 12px; background-color: #ecf0f1; color: var(--text-color); border-radius: 50px; text-decoration: none; font-weight: 700; margin-top: 20px; }
+        .price-card.featured .btn-select { background-color: var(--secondary-color); color: #784319; }
+
+        .currency { font-size: 1.5rem; vertical-align: top; }
+        .amount { font-size: 3.5rem; font-weight: 700; }
+        .price-card ul { list-style: none; padding: 0; margin: 30px 0; text-align: left; min-height: 180px; }
+        .price-card li { margin-bottom: 12px; display: flex; gap: 10px; align-items: center; }
+        .check-icon { color: var(--primary-color); font-weight: bold; }
+
+        footer { padding: 60px 0; background: #1a252f; color: #95a5a6; text-align: center; }
+
+        @media (max-width: 768px) {
+            .navbar { flex-direction: column; gap: 15px; }
+            .feature-item, .feature-item.reverse { flex-direction: column; text-align: center; gap: 20px; }
+            .pricing-grid { flex-direction: column; align-items: center; gap: 40px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container navbar">
+        <a href="#" class="logo">
+            <svg class="logo-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="32" cy="32" r="32" fill="#5DADE2" fill-opacity="0.1"/>
+                <path d="M22 24C24.2091 24 26 22.2091 26 20C26 17.7909 24.2091 16 22 16C19.7909 16 18 17.7909 18 20C18 22.2091 19.7909 24 22 24Z" fill="#5DADE2"/>
+                <path d="M26 44H18V32C18 28.6863 20.6863 26 24 26H26V44Z" fill="#5DADE2"/>
+                <path d="M42 22C44.2091 22 46 20.2091 46 18C46 15.7909 44.2091 14 42 14C39.7909 14 38 15.7909 38 18C38 20.2091 39.7909 22 42 22Z" fill="#F39C12"/>
+                <path d="M46 44H38V30C38 26.6863 40.6863 24 44 24H46V44Z" fill="#F39C12"/>
+            </svg>
+            <span class="logo-text" id="brand-name">好咖 Ho-Kha</span>
+        </a>
+        <div class="nav-right">
+            <nav class="nav-links">
+                <a href="#problem" data-key="nav_problem">問題</a>
+                <a href="#features" data-key="nav_features">特色</a>
+                <a href="#pricing" data-key="nav_pricing">方案</a>
+            </nav>
+            <select id="lang-switcher" class="lang-switcher">
+                <option value="zh">繁體中文</option>
+                <option value="ja">日本語</option>
+                <option value="ko">한국어</option>
+            </select>
+        </div>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container">
+        <h1 data-key="hero_h1">世界再大，總有一咖陪你。</h1>
+        <p id="hero-p-container"></p>
+        <a href="#pricing" class="cta-primary" data-key="hero_cta">領取數位護照</a>
+    </div>
+</section>
+
+<section class="problem" id="problem">
+    <div class="container">
+        <h2 data-key="prob_h2">你是否也曾感到如此無助？</h2>
+        <div class="problem-grid">
+            <div class="problem-card">
+                <span class="icon-box">🏥</span>
+                <h3 data-key="prob_1_t">醫療孤獨</h3>
+                <p data-key="prob_1_p">在東京的醫院獨自等候報告，聽不懂日文、更怕沒人接應。</p>
+            </div>
+            <div class="problem-card">
+                <span class="icon-box">🏙️</span>
+                <h3 data-key="prob_2_t">移居挑戰</h3>
+                <p data-key="prob_2_p">剛到台北工作，面對陌生環境好想有人帶路。</p>
+            </div>
+            <div class="problem-card">
+                <span class="icon-box">🛌</span>
+                <h3 data-key="prob_3_t">術後無助</h3>
+                <p data-key="prob_3_p">手術後的麻醉初醒，身邊只有冰冷的病床和陌生人。</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="features" id="features">
+    <div class="container">
+        <div class="feature-item">
+            <div class="feature-visual">🛡️</div>
+            <div class="feature-text">
+                <h3 data-key="feat_1_t">100% 實名驗證</h3>
+                <p data-key="feat_1_p">每一位好咖都經過嚴格審核，為你的安全把關。</p>
+            </div>
+        </div>
+        <div class="feature-item reverse">
+            <div class="feature-visual">🎨</div>
+            <div class="feature-text">
+                <h3 data-key="feat_2_t">隱私與尊重</h3>
+                <p data-key="feat_2_p">去標籤化的 AI 頭像設計，讓連結回歸內在，拒絕容貌焦慮。</p>
+            </div>
+        </div>
+        <div class="feature-item">
+            <div class="feature-visual">🌍</div>
+            <div class="feature-text">
+                <h3 data-key="feat_3_t">跨國信任護照</h3>
+                <p data-key="feat_3_p">你在台北累積的善意，可以在全球獲得回響。</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="pricing" id="pricing">
+    <div class="container">
+        <h2 data-key="price_h2">選擇你的陪伴方案</h2>
+        <div class="pricing-grid">
+            <div class="price-card" id="card-lite">
+                <h3 data-key="p1_t">個人版 Lite</h3>
+                <div class="price-display">
+                    <span class="currency" id="cur1">NT$</span><span class="amount" id="amt1">480</span><span class="period" data-key="per">/月</span>
+                </div>
+                <ul>
+                    <li><span class="check-icon">✓</span> <span data-key="p1_l1">解鎖全球城市陪診需求</span></li>
+                    <li><span class="check-icon">✓</span> <span data-key="p1_l2">實名制好咖優先媒合</span></li>
+                    <li><span class="check-icon">✓</span> <span data-key="p1_l3">即時對話翻譯功能</span></li>
+                </ul>
+                <a href="javascript:void(0)" class="btn-select" data-key="cta_sub">選擇方案</a>
+            </div>
+
+            <div class="price-card featured" id="card-pro">
+                <h3 data-key="p2_t">家庭版 Pro</h3>
+                <div class="price-display">
+                    <span class="currency" id="cur2">NT$</span><span class="amount" id="amt2">1,280</span><span class="period" data-key="per">/月</span>
+                </div>
+                <ul>
+                    <li><span class="check-icon">✓</span> <span data-key="p2_l1">包含個人版所有功能</span></li>
+                    <li><span class="check-icon">✓</span> <span data-key="p2_l2">支援多達3位家人帳號</span></li>
+                    <li><span class="check-icon">✓</span> <span data-key="p2_l3">24/7 緊急支援熱線</span></li>
+                </ul>
+                <a href="javascript:void(0)" class="btn-select" data-key="cta_sub">選擇方案</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <p><span id="copyright">© 2026 好咖 Ho-Kha.</span> <span data-key="footer_p">讓孤獨成為過去。</span></p>
+    </div>
+</footer>
+
+<script>
+const i18n = {
+    zh: {
+        brand: "好咖 Ho-Kha", nav_problem: "問題", nav_features: "特色", nav_pricing: "方案",
+        hero_h1: "世界再大，總有一咖陪你。", 
+        hero_p_pre: "全球首款「陪伴型」SaaS 服務。無論是陌生的海外醫院，還是第一天搬入的新城市，",
+        hero_p_post: " 為你匹配最值得信任的「好咖」。",
+        hero_cta: "領取數位護照",
+        prob_h2: "你是否也曾感到如此無助？", prob_1_t: "醫療孤獨", prob_1_p: "在東京的醫院獨自等候報告，聽不懂日文、更怕沒人接應。", prob_2_t: "移居挑戰", prob_2_p: "剛到台北工作，面對陌生環境好想有人帶路。", prob_3_t: "術後無助", prob_3_p: "手術後的麻醉初醒，身邊只有冰冷的病床和陌生人。",
+        feat_1_t: "100% 實名驗證", feat_1_p: "每一位好咖都經過嚴格審核，為你的安全把關。",
+        feat_2_t: "隱私與尊重", feat_2_p: "去標籤化的 AI 頭像設計，讓連結回歸內在，拒絕容貌焦慮。",
+        feat_3_t: "跨國信任護照", feat_3_p: "你在台北累積的善意，可以在全球獲得回響。",
+        price_h2: "選擇你的陪伴方案", p1_t: "個人版 Lite", 
+        p1_l1: "解鎖全球城市陪診需求", p1_l2: "實名制好咖優先媒合", p1_l3: "即時對話翻譯功能",
+        p2_t: "家庭版 Pro", 
+        p2_l1: "包含個人版所有功能", p2_l2: "支援多達3位家人帳號", p2_l3: "24/7 緊急支援熱線",
+        per: "/月", cta_sub: "選擇方案", footer_p: "讓孤獨成為過去。", 
+        footer_copy: "© 2026 好咖 Ho-Kha.", cur: "NT$", amt1: "480", amt2: "1,280"
+    },
+    ja: {
+        brand: "ホーカー Ho-Kha", nav_problem: "課題", nav_features: "特徴", nav_pricing: "プラン",
+        hero_h1: "世界は広くても、誰かがそばに。", 
+        hero_p_pre: "世界初の「付き添い型」SaaS。見知らぬ海外の病院でも、初めての街でも、",
+        hero_p_post: " は信頼できるパートナーを結びます。",
+        hero_cta: "パスポートを受け取る",
+        prob_h2: "一人で抱え込んでいませんか？", prob_1_t: "医療の孤独", prob_1_p: "東京の病院で一人、結果を待つ不安。言葉の壁と、頼れる人がいない恐怖。", prob_2_t: "移住の壁", prob_2_p: "台北での新生活。ガイドが欲しい瞬間。", prob_3_t: "術後の不安", prob_3_p: "手術後、周りには知らない人だけ。",
+        feat_1_t: "100% 本人確認", feat_1_p: "全てのユーザーに厳格な審査を行っています。",
+        feat_2_t: "プライバシーと尊重", feat_2_p: "AIアバターを採用。信頼で繋がるコミュニティ。",
+        feat_3_t: "グローバルな信頼", feat_3_p: "世界中であなたの善意が響き渡ります。",
+        price_h2: "プランを選択", p1_t: "個人 Lite", 
+        p1_l1: "世界各都市での付き添い依頼", p1_l2: "優先的なマッチング", p1_l3: "リアルタイム翻訳機能",
+        p2_t: "家族 Pro", 
+        p2_l1: "個人プランの全機能", p2_l2: "最大3名の家族アカウント", p2_l3: "24時間緊急サポート",
+        per: "/月", cta_sub: "選択する", footer_p: "孤独を、過去のものに。", 
+        footer_copy: "© 2026 ホーカー Ho-Kha.", cur: "¥", amt1: "2,200", amt2: "5,800"
+    },
+    ko: {
+        brand: "호카 Ho-Kha", nav_problem: "문제", nav_features: "특징", nav_pricing: "플랜",
+        hero_h1: "세상이 넓어도, 당신 곁엔 호카가 있습니다.", 
+        hero_p_pre: "세계 최초 '동반자형' SaaS 서비스. 낯선 해외 병원이든 새로운 도시든, ",
+        hero_p_post: " 가 가장 신뢰할 수 있는 파트너를 연결해 드립니다.",
+        hero_cta: "디지털 여권 받기",
+        prob_h2: "혼자라서 막막했던 적이 있나요?", prob_1_t: "의료적 고독", prob_1_p: "도쿄의 병원에서 홀로 결과를 기다릴 때의 막막함.", prob_2_t: "이주의 어려움", prob_2_p: "타이베이에서의 새 출발. 가이드가 절실한 순간.", prob_3_t: "수술 후 무력감", prob_3_p: "수술 후 마취에서 깨어났을 때의 불안함.",
+        feat_1_t: "100% 실명 인증", feat_1_p: "모든 파트너는 엄격한 심사를 거쳐 인증됩니다.",
+        feat_2_t: "프라이버시와 존중", feat_2_p: "AI 아바타를 통한 연결. 행동과 진심에 집중.",
+        feat_3_t: "글로벌 신뢰 네트워크", feat_3_p: "당신의 선의는 전 세계 어디서나 통합니다.",
+        price_h2: "멤버십 선택", p1_t: "개인 Lite", 
+        p1_l1: "전 세계 도시 서비스 이용", p1_l2: "검증된 파트너 우선 매칭", p1_l3: "실시간 대화 번역 지원",
+        p2_t: "가족용 Pro", 
+        p2_l1: "개인용 모든 기능 포함", p2_l2: "최대 3인 가족 계정 연결", p2_l3: "24/7 긴급 지원 서비스",
+        per: "/月", cta_sub: "선택하기", footer_p: "고독이 없는 세상을 만듭니다.", 
+        footer_copy: "© 2026 호카 Ho-Kha.", cur: "₩", amt1: "20,000", amt2: "52,000"
+    }
+};
+
+function switchLang(lang) {
+    const data = i18n[lang];
+    document.querySelectorAll('[data-key]').forEach(el => {
+        const key = el.getAttribute('data-key');
+        if (data[key]) el.textContent = data[key];
+    });
+
+    const heroP = document.getElementById('hero-p-container');
+    heroP.innerHTML = `${data.hero_p_pre}<span class="highlight-text">${data.brand}</span>${data.hero_p_post}`;
+
+    document.getElementById('brand-name').textContent = data.brand;
+    document.getElementById('copyright').textContent = data.footer_copy;
+    document.getElementById('cur1').textContent = data.cur;
+    document.getElementById('amt1').textContent = data.amt1;
+    document.getElementById('cur2').textContent = data.cur;
+    document.getElementById('amt2').textContent = data.amt2;
+    document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : lang;
+}
+
+document.getElementById('lang-switcher').addEventListener('change', (e) => switchLang(e.target.value));
+
+// --- Google 表單連結設定 ---
+const GOOGLE_FORM_CONFIG = {
+    formBaseUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfwRadrZfBquWIlxVeYLtFxh__J-LZ8FkU-CID98Q999372Fw/viewform",
+    planEntryId: "entry.584454660", // 已更正為方案欄位 ID
+    options: {
+        'card-lite': '個人版 Lite (NT$ 480/月)',
+        'card-pro': '家庭版 Pro (NT$ 1,280/月)'
+    }
+};
+
+function handlePlanSelection(cardId) {
+    const exactPlanName = GOOGLE_FORM_CONFIG.options[cardId];
+    if (exactPlanName) {
+        // 使用 URLSearchParams 確保特殊字元（如 $、空格、括號）被正確編碼
+        const params = new URLSearchParams();
+        params.append('usp', 'pp_url');
+        params.append(GOOGLE_FORM_CONFIG.planEntryId, exactPlanName);
+        
+        const finalUrl = `${GOOGLE_FORM_CONFIG.formBaseUrl}?${params.toString()}`;
+        window.open(finalUrl, '_blank');
+    }
+}
+
+// 點擊卡片僅切換樣式
+const cards = document.querySelectorAll('.price-card');
+cards.forEach(card => {
+    card.addEventListener('click', function() {
+        cards.forEach(c => c.classList.remove('featured'));
+        this.classList.add('featured');
+    });
+});
+
+// 點擊「選擇方案」按鈕執行跳轉
+document.querySelectorAll('.btn-select').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation(); // 避免觸發卡片的 click 事件
+        const card = this.closest('.price-card');
+        if (card) {
+            handlePlanSelection(card.id);
+        }
+    });
+});
+
+// 為「領取數位護照」按鈕加上平滑捲動
+document.querySelector('[data-key="hero_cta"]').addEventListener('click', function(e) {
+    e.preventDefault();
+    document.getElementById('pricing').scrollIntoView({ behavior: 'smooth' });
+});
+
+switchLang('zh');
+</script>
+</body>
+</html>
